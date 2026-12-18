@@ -2,10 +2,542 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>Site de Teste</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Borracharia Móvel 24 Horas | Delivery Salvador e Lauro de Freitas</title>
+  <meta name="description" content="Borracharia Móvel 24 horas em Itapuã, Salvador e Lauro de Freitas. Socorro rápido onde você estiver. Nota 4,9 no Google. Chame no WhatsApp!">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --bg-card: #1e293b;
+      --primary: #f59e0b;
+      --primary-hover: #d97706;
+      --whatsapp: #22c55e;
+      --whatsapp-hover: #16a34a;
+      --text-light: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--text-light);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .badge-24h {
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: #4ade80;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.2); }
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4rem 5% 3.5rem;
+      text-align: center;
+      background: radial-gradient(circle at top center, rgba(245, 158, 11, 0.15), transparent 60%);
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .stars {
+      color: #facc15;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: clamp(1rem, 2.2vw, 1.2rem);
+      max-width: 680px;
+      margin: 0 auto 2rem;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 1rem 1.8rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: transform 0.2s, background 0.2s;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #052e16;
+      box-shadow: 0 10px 25px rgba(34, 197, 94, 0.25);
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-hover);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: var(--bg-card);
+      color: var(--text-light);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Sections */
+    section {
+      padding: 3.5rem 5%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--primary);
+      transform: translateY(-3px);
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Steps */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .step {
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      position: relative;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      background: var(--primary);
+      color: #0f172a;
+      font-weight: 800;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    /* Badges Diferenciais */
+    .badges-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      text-align: center;
+    }
+
+    .diff-badge {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      padding: 0.6rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Map & Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .contact-info {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      justify-content: center;
+    }
+
+    .info-item {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+    }
+
+    .info-item strong {
+      display: block;
+      color: var(--primary);
+      font-size: 0.9rem;
+    }
+
+    .map-frame {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      min-height: 290px;
+    }
+
+    .map-frame iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 290px;
+      border: 0;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 5%;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 2rem;
+    }
+
+    /* Floating WhatsApp Button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--whatsapp);
+      color: #052e16;
+      padding: 0.9rem 1.3rem;
+      border-radius: 999px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      z-index: 999;
+      transition: transform 0.2s;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.06);
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 3rem 5% 2.5rem;
+      }
+      .btn {
+        width: 100%;
+      }
+      .whatsapp-float span {
+        display: none;
+      }
+      .whatsapp-float {
+        padding: 1rem;
+        border-radius: 50%;
+      }
+    }
+  </style>
 </head>
-<body style="font-family: Arial; text-align: center; padding: 50px;">
-  <h1>Funcionou!</h1>
-  <p>Meu primeiro site de teste no GitHub Pages está no ar.</p>
+<body>
+
+  <header>
+    <a href="#" class="logo">🛞 Borracharia Móvel <span>24h</span></a>
+    <div class="badge-24h"><span class="dot"></span> Aberto 24 horas</div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="rating-pill">
+        <span class="stars">★★★★★</span>
+        <span>4,9 no Google (226 avaliações)</span>
+      </div>
+      <h1>Pneu furou? A gente vai até você em <span>Salvador e Lauro de Freitas</span></h1>
+      <p>Socorro automotivo e borracharia móvel (delivery) com atendimento rápido 24 horas por dia, 7 dias por semana. Direto onde seu carro estiver.</p>
+      <div class="cta-group">
+        <a href="https://wa.me/5571983597482?text=Ol%C3%A1!%20Preciso%20de%20socorro%20de%20borracharia%20m%C3%B3vel." target="_blank" class="btn btn-whatsapp">
+          💬 Chamar no WhatsApp Agora
+        </a>
+        <a href="tel:+5571983597482" class="btn btn-outline">
+          📞 Ligar: (71) 98359-7482
+        </a>
+      </div>
+    </div>
+
+    <section id="servicos">
+      <div class="section-title">
+        <h2>Nossos Serviços</h2>
+        <p>Atendimento completo na rua, em casa, no trabalho ou na estrada.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-icon">🚐</div>
+          <h3>Borracharia Móvel (Delivery)</h3>
+          <p>Nossa unidade móvel vai até a sua localização em Salvador e Lauro de Freitas para resolver o problema na hora.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔧</div>
+          <h3>Conserto de Pneu Furado</h3>
+          <p>Reparo seguro e rápido com materiais de qualidade para você seguir viagem com tranquilidade.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔄</div>
+          <h3>Troca de Pneu e Estepe</h3>
+          <p>Auxílio completo para substituição de pneus danificados ou colocação de estepe com segurança.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🌙</div>
+          <h3>Socorro 24 Horas</h3>
+          <p>Madrugada, finais de semana e feriados: estamos sempre de plantão para atender emergências.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="como-funciona">
+      <div class="section-title">
+        <h2>Como funciona o atendimento</h2>
+        <p>Simples, rápido e sem dor de cabeça.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Chame no WhatsApp</h3>
+          <p>Toque no botão verde desta página e informe rapidamente o que aconteceu com o pneu.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Envie sua localização</h3>
+          <p>Compartilhe a localização pelo WhatsApp para passarmos o prazo de chegada e o valor na hora.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Atendimento no local</h3>
+          <p>Vamos até você com todos os equipamentos e resolvemos o problema para você voltar a rodar.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>Nosso Compromisso</h2>
+        <p>Atendimento humanizado, seguro e transparente.</p>
+      </div>
+      <div class="badges-box">
+        <div class="diff-badge">⭐ Nota 4,9 com 226 avaliações</div>
+        <div class="diff-badge">💜 Empresa pertencente a mulheres</div>
+        <div class="diff-badge">🏳️‍🌈 Ambiente adequado para LGBTQ+</div>
+        <div class="diff-badge">♿ Acessibilidade</div>
+        <div class="diff-badge">🕒 Atendimento 24 horas</div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="section-title">
+        <h2>Localização e Contato</h2>
+        <p>Base em Itapuã com deslocamento rápido para Salvador e Lauro de Freitas.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="info-item">
+            <div>📍</div>
+            <div>
+              <strong>Endereço</strong>
+              R. Paulo Afonso Baqueiro, 15 - Itapuã, Salvador - BA, 41611-205
+            </div>
+          </div>
+          <div class="info-item">
+            <div>📞</div>
+            <div>
+              <strong>Telefone / WhatsApp</strong>
+              (71) 98359-7482
+            </div>
+          </div>
+          <div class="info-item">
+            <div>🕒</div>
+            <div>
+              <strong>Horário de Funcionamento</strong>
+              Aberto 24 horas (todos os dias)
+            </div>
+          </div>
+          <div class="info-item">
+            <div>🗺️</div>
+            <div>
+              <strong>Área de Atendimento</strong>
+              Salvador e Lauro de Freitas (Delivery)
+            </div>
+          </div>
+          <a href="https://wa.me/5571983597482?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20borracharia%20m%C3%B3vel." target="_blank" class="btn btn-whatsapp" style="width:100%;">
+            💬 Solicitar Orçamento no WhatsApp
+          </a>
+        </div>
+        <div class="map-frame">
+          <iframe 
+            src="https://maps.google.com/maps?q=R.%20Paulo%20Afonso%20Baqueiro,%2015%20-%20Itapu%C3%A3,%20Salvador%20-%20BA,%2041611-205&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Borracharia Móvel 24 Horas (Delivery) — Salvador e Lauro de Freitas, BA.</p>
+  </footer>
+
+  <a href="https://wa.me/5571983597482?text=Ol%C3%A1!%20Preciso%20de%20borracharia%20m%C3%B3vel%20agora." target="_blank" class="whatsapp-float" aria-label="Chamar no WhatsApp">
+    💬 <span>WhatsApp 24h</span>
+  </a>
+
 </body>
 </html>
